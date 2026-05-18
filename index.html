@@ -1,0 +1,2509 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Onboarding IA Lagua Parts — Día 1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   ONBOARDING IA — LAGUA PARTS
+   Una experiencia para el primer día de Gema.
+   ========================================================= */
+
+:root{
+  /* Paleta inspirada en membrillo, miel, crema y oliva */
+  --color-membrillo:    #A6442E;   /* rojo membrillo cocido */
+  --color-membrillo-2:  #C46A3C;   /* naranja membrillo */
+  --color-miel:         #D9A441;   /* miel / sirope */
+  --color-crema:        #F5EBD8;   /* fondo principal cálido */
+  --color-crema-2:      #FBF5E7;   /* fondo tarjeta */
+  --color-oliva:        #6B7551;   /* verde tierra */
+  --color-oliva-suave:  #9AAB7A;
+  --color-tinta:        #2E1F16;   /* texto principal */
+  --color-tinta-suave:  #5C4636;
+  --color-borde:        #E6D8BD;
+  --color-exito:        #4F7A3E;
+  --color-error:        #B04A2A;
+
+  --radio:        18px;
+  --radio-chico:  10px;
+  --sombra:       0 10px 30px -16px rgba(82, 50, 30, 0.25);
+  --sombra-soft:  0 4px 14px -8px rgba(82, 50, 30, 0.18);
+
+  --font-display: 'Fraunces', Georgia, serif;
+  --font-body:    'Manrope', system-ui, -apple-system, sans-serif;
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0;
+  background: var(--color-crema);
+  color: var(--color-tinta);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fondo decorativo sutil con manchas cálidas */
+body::before{
+  content:"";
+  position: fixed; inset:0; z-index:-1;
+  background:
+    radial-gradient(60vw 60vw at 90% -10%, rgba(217,164,65,0.18), transparent 60%),
+    radial-gradient(50vw 50vw at -10% 100%, rgba(166,68,46,0.12), transparent 60%),
+    radial-gradient(40vw 40vw at 50% 110%, rgba(107,117,81,0.08), transparent 70%);
+  pointer-events:none;
+}
+
+a{ color: var(--color-membrillo); }
+
+/* ---------- LAYOUT GENERAL ---------- */
+.app{
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  min-height: 100vh;
+}
+
+/* ---------- SIDEBAR ---------- */
+.sidebar{
+  position: sticky; top:0;
+  height: 100vh;
+  background: linear-gradient(180deg, #2E1F16 0%, #3A2A1E 100%);
+  color: #F5EBD8;
+  padding: 28px 22px;
+  display: flex; flex-direction: column;
+  gap: 22px;
+  border-right: 1px solid rgba(255,255,255,0.05);
+  overflow-y: auto;
+}
+
+.brand{
+  display:flex; align-items:center; gap:12px;
+  padding-bottom: 18px;
+  border-bottom: 1px dashed rgba(245,235,216,0.18);
+}
+.brand-mark{
+  width:42px; height:42px; border-radius:12px;
+  background: linear-gradient(135deg, var(--color-membrillo-2), var(--color-miel));
+  display:grid; place-items:center;
+  font-size:22px;
+  box-shadow: inset 0 0 0 2px rgba(255,255,255,0.15);
+}
+.brand-text{ line-height:1.1; }
+.brand-text strong{
+  font-family: var(--font-display);
+  font-weight:600;
+  font-size: 17px;
+  letter-spacing: 0.2px;
+}
+.brand-text span{
+  display:block;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  opacity: 0.7;
+  margin-top:2px;
+}
+
+.progress-wrap{
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: rgba(245,235,216,0.7);
+}
+.progress-track{
+  margin-top:8px;
+  height: 8px;
+  background: rgba(245,235,216,0.12);
+  border-radius: 999px;
+  overflow:hidden;
+}
+.progress-bar{
+  height:100%;
+  width:0%;
+  background: linear-gradient(90deg, var(--color-miel), var(--color-membrillo-2));
+  transition: width .5s cubic-bezier(.2,.7,.2,1);
+  border-radius:999px;
+}
+.progress-num{
+  margin-top:6px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  color: var(--color-crema);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.nav-title{
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  opacity: 0.55;
+  margin: 6px 0 -4px;
+}
+
+.nav{
+  display:flex; flex-direction:column;
+  gap: 4px;
+}
+.nav button{
+  all:unset;
+  cursor: pointer;
+  display:flex; align-items:center; gap:10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: rgba(245,235,216,0.78);
+  transition: background .2s, color .2s, transform .15s;
+  position:relative;
+}
+.nav button:hover{
+  background: rgba(245,235,216,0.06);
+  color: #fff;
+}
+.nav button.active{
+  background: linear-gradient(90deg, rgba(217,164,65,0.18), rgba(217,164,65,0));
+  color: #fff;
+}
+.nav button.active::before{
+  content:"";
+  position:absolute; left:-22px; top: 6px; bottom: 6px;
+  width: 3px;
+  background: var(--color-miel);
+  border-radius: 0 4px 4px 0;
+}
+.nav .nav-idx{
+  width: 22px; height: 22px;
+  border-radius: 6px;
+  background: rgba(245,235,216,0.08);
+  display:grid; place-items:center;
+  font-size: 11px;
+  font-weight: 600;
+  flex-shrink:0;
+}
+.nav button.done .nav-idx{
+  background: var(--color-oliva-suave);
+  color: #1F2914;
+}
+.nav button.done .nav-idx::before{ content:"✓"; }
+.nav button.done .nav-idx span{ display:none; }
+
+.sidebar-foot{
+  margin-top: auto;
+  font-size: 12px;
+  color: rgba(245,235,216,0.55);
+  line-height: 1.5;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(245,235,216,0.15);
+}
+
+/* ---------- CONTENIDO ---------- */
+.content{
+  padding: 48px clamp(24px, 5vw, 72px) 80px;
+  max-width: 1000px;
+}
+
+.module{ display:none; animation: fadeUp .5s cubic-bezier(.2,.7,.2,1) both; }
+.module.active{ display:block; }
+
+@keyframes fadeUp{
+  from{ opacity:0; transform: translateY(14px); }
+  to  { opacity:1; transform: translateY(0); }
+}
+
+.kicker{
+  display:inline-block;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  color: var(--color-membrillo);
+  background: rgba(166,68,46,0.08);
+  padding: 6px 12px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+  font-weight: 600;
+}
+
+h1.module-title{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 4vw, 48px);
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  margin: 0 0 14px;
+  color: var(--color-tinta);
+}
+h1.module-title em{
+  font-style: italic;
+  color: var(--color-membrillo);
+}
+
+.lead{
+  font-size: 18px;
+  color: var(--color-tinta-suave);
+  max-width: 62ch;
+  margin: 0 0 28px;
+}
+
+h2.section{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 24px;
+  margin: 36px 0 14px;
+  color: var(--color-tinta);
+}
+
+p{ margin: 0 0 14px; }
+
+/* ---------- TARJETAS ---------- */
+.card{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 22px 24px;
+  box-shadow: var(--sombra-soft);
+}
+
+.card + .card{ margin-top: 16px; }
+
+.card-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.info-card{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 18px 18px 20px;
+  position: relative;
+  transition: transform .2s, box-shadow .2s;
+}
+.info-card:hover{
+  transform: translateY(-2px);
+  box-shadow: var(--sombra);
+}
+.info-card .icon{
+  font-size: 28px;
+  display:block;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.08));
+}
+.info-card h4{
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+.info-card p{
+  font-size: 14px;
+  color: var(--color-tinta-suave);
+  margin: 0;
+}
+
+/* Tarjeta destacada (cita / frase emocional) */
+.quote-card{
+  background: linear-gradient(135deg, #A6442E 0%, #C46A3C 100%);
+  color: #FBF5E7;
+  border-radius: 24px;
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  margin: 28px 0;
+}
+.quote-card::before{
+  content: "“";
+  position: absolute;
+  top: -20px; left: 22px;
+  font-family: var(--font-display);
+  font-size: 180px;
+  line-height: 1;
+  color: rgba(255,255,255,0.12);
+}
+.quote-card p{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 28px;
+  line-height: 1.2;
+  margin: 0;
+  position: relative;
+  font-weight: 500;
+}
+.quote-card .quote-foot{
+  margin-top: 18px;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.callout{
+  background: rgba(217,164,65,0.12);
+  border-left: 4px solid var(--color-miel);
+  padding: 16px 18px;
+  border-radius: 0 var(--radio-chico) var(--radio-chico) 0;
+  margin: 18px 0;
+}
+.callout strong{ color: var(--color-tinta); }
+.callout.oliva{
+  background: rgba(107,117,81,0.10);
+  border-left-color: var(--color-oliva);
+}
+.callout.membrillo{
+  background: rgba(166,68,46,0.08);
+  border-left-color: var(--color-membrillo);
+}
+
+/* ---------- TIMELINE (Módulo 1) ---------- */
+.timeline{
+  position: relative;
+  padding-left: 28px;
+  margin: 24px 0;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left: 8px; top: 6px; bottom: 6px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--color-miel), var(--color-membrillo));
+  border-radius: 2px;
+}
+.tl-item{ position:relative; padding: 4px 0 22px; }
+.tl-item::before{
+  content:"";
+  position:absolute;
+  left: -28px; top: 8px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--color-crema);
+  border: 3px solid var(--color-membrillo);
+  box-shadow: 0 0 0 4px rgba(166,68,46,0.10);
+}
+.tl-date{
+  font-family: var(--font-display);
+  font-style: italic;
+  color: var(--color-membrillo);
+  font-weight: 600;
+  font-size: 15px;
+}
+.tl-text{
+  color: var(--color-tinta);
+  font-size: 15px;
+  margin-top: 2px;
+}
+
+/* ---------- TIMELINE HORIZONTAL (proyecto IA) ---------- */
+.fases{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+.fase{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  padding: 14px 14px 16px;
+  position: relative;
+}
+.fase .fase-num{
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--color-membrillo);
+  line-height: 1;
+}
+.fase h5{
+  margin: 4px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.fase p{
+  font-size: 13px;
+  color: var(--color-tinta-suave);
+  margin:0;
+}
+
+/* ---------- ROLES ---------- */
+.roles-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.role-card{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 18px;
+  display:flex; gap:14px;
+  align-items: flex-start;
+}
+.role-avatar{
+  width: 54px; height: 54px; flex-shrink:0;
+  border-radius: 14px;
+  display:grid; place-items:center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  color: white;
+  box-shadow: var(--sombra-soft);
+}
+.role-card h4{
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+.role-card .role-rol{
+  font-size: 12px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--color-membrillo);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.role-card p{
+  font-size: 14px;
+  color: var(--color-tinta-suave);
+  margin: 0;
+}
+
+/* ---------- FLUJO (Módulo 5) ---------- */
+.flujo{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 8px;
+  margin: 22px 0;
+}
+.flujo-step{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  padding: 12px 10px;
+  text-align: center;
+  position: relative;
+  font-size: 13px;
+}
+.flujo-step .num{
+  font-family: var(--font-display);
+  font-size: 13px;
+  color: var(--color-miel);
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.flujo-step strong{
+  display:block;
+  margin-top: 2px;
+  color: var(--color-tinta);
+}
+
+/* ---------- TEST / QUIZ ---------- */
+.quiz{
+  margin: 20px 0;
+  padding: 22px;
+  background: linear-gradient(180deg, #FBF5E7 0%, #F5EBD8 100%);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+}
+.quiz-q{
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+.quiz-q .q-num{
+  font-family: var(--font-display);
+  color: var(--color-membrillo);
+  margin-right: 6px;
+}
+.quiz-options{
+  display:grid;
+  gap: 8px;
+}
+.quiz-options button{
+  all:unset;
+  cursor: pointer;
+  padding: 12px 14px;
+  background: white;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  font-size: 14px;
+  color: var(--color-tinta);
+  transition: all .2s;
+  display:flex; align-items:center; gap:10px;
+}
+.quiz-options button:hover:not(.correct):not(.wrong):not(.disabled){
+  border-color: var(--color-miel);
+  background: #FFFCF5;
+  transform: translateX(2px);
+}
+.quiz-options button .opt-letter{
+  width: 24px; height: 24px;
+  border-radius: 6px;
+  background: var(--color-crema);
+  display:grid; place-items:center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-tinta-suave);
+  flex-shrink:0;
+}
+.quiz-options button.correct{
+  background: #E8F3DC;
+  border-color: var(--color-exito);
+  color: #1F3E13;
+}
+.quiz-options button.correct .opt-letter{ background: var(--color-exito); color:white; }
+.quiz-options button.wrong{
+  background: #F7E0D3;
+  border-color: var(--color-error);
+  color: #5A1E0C;
+}
+.quiz-options button.wrong .opt-letter{ background: var(--color-error); color:white; }
+.quiz-options button.disabled{ cursor: default; opacity: .75; }
+
+.quiz-feedback{
+  margin-top: 10px;
+  font-size: 13.5px;
+  padding: 10px 12px;
+  border-radius: var(--radio-chico);
+  display:none;
+}
+.quiz-feedback.show{ display:block; }
+.quiz-feedback.ok{ background: rgba(79,122,62,0.12); color: #2C4719; }
+.quiz-feedback.ko{ background: rgba(176,74,42,0.12); color: #6B2310; }
+
+/* ---------- PREGUNTA ABIERTA ---------- */
+.open-q{
+  margin: 22px 0;
+}
+.open-q label{
+  display:block;
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 8px;
+  color: var(--color-tinta);
+}
+.open-q .hint{
+  font-size: 13px;
+  color: var(--color-tinta-suave);
+  margin-bottom: 10px;
+  font-weight: 400;
+}
+.open-q textarea, .open-q input[type="text"]{
+  width: 100%;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  padding: 12px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  background: var(--color-crema-2);
+  color: var(--color-tinta);
+  resize: vertical;
+  transition: border-color .2s, box-shadow .2s;
+}
+.open-q textarea{ min-height: 100px; }
+.open-q textarea:focus, .open-q input[type="text"]:focus{
+  outline: none;
+  border-color: var(--color-miel);
+  box-shadow: 0 0 0 3px rgba(217,164,65,0.20);
+  background: white;
+}
+
+/* ---------- CHECKLIST INTERACTIVO ---------- */
+.check-list{
+  display: grid;
+  gap: 8px;
+  margin: 18px 0;
+}
+.check-item{
+  display:flex; gap: 12px;
+  padding: 12px 14px;
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  cursor: pointer;
+  transition: background .2s, border-color .2s;
+}
+.check-item:hover{ background: #FFFCF5; }
+.check-item input{ display:none; }
+.check-item .box{
+  width: 22px; height: 22px; flex-shrink:0;
+  border: 2px solid var(--color-borde);
+  border-radius: 6px;
+  background: white;
+  display:grid; place-items:center;
+  font-size: 14px;
+  color: white;
+  transition: all .2s;
+}
+.check-item input:checked + .box{
+  background: var(--color-oliva);
+  border-color: var(--color-oliva);
+}
+.check-item input:checked + .box::before{ content:"✓"; }
+.check-item .label{ font-size: 14.5px; line-height: 1.45; }
+.check-item .label strong{ display:block; color: var(--color-tinta); }
+.check-item .label span{ color: var(--color-tinta-suave); font-size: 13px; }
+
+/* ---------- ACTIVIDAD: AUTOMATIZABLE? ---------- */
+.auto-list{ display:grid; gap: 10px; margin: 18px 0; }
+.auto-item{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+.auto-item .auto-q{ font-weight: 600; margin-bottom: 10px; font-size: 14.5px; }
+.auto-item .auto-btns{ display:flex; gap: 8px; flex-wrap: wrap; }
+.auto-item .auto-btns button{
+  all:unset; cursor: pointer;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  background: white;
+  border: 1.5px solid var(--color-borde);
+  transition: all .2s;
+}
+.auto-item .auto-btns button:hover:not(.locked){
+  border-color: var(--color-miel);
+}
+.auto-item .auto-btns button.correct{
+  background: #E8F3DC; border-color: var(--color-exito); color: #1F3E13;
+}
+.auto-item .auto-btns button.wrong{
+  background: #F7E0D3; border-color: var(--color-error); color: #5A1E0C;
+}
+.auto-item .auto-feedback{
+  margin-top: 8px; display:none;
+  font-size: 13px;
+  color: var(--color-tinta-suave);
+}
+.auto-item .auto-feedback.show{ display:block; }
+
+/* ---------- ORDENAR PASOS (Módulo 5) ---------- */
+.order-game{ margin: 18px 0; }
+.order-pool, .order-target{
+  display:grid;
+  gap: 8px;
+  padding: 14px;
+  border-radius: var(--radio);
+  background: var(--color-crema-2);
+  border: 1px dashed var(--color-borde);
+  min-height: 60px;
+}
+.order-pool{ margin-bottom: 12px; }
+.order-step{
+  display:flex; align-items:center; gap:10px;
+  padding: 10px 14px;
+  background: white;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .2s;
+  user-select: none;
+}
+.order-step:hover{ border-color: var(--color-miel); transform: translateX(2px); }
+.order-step .step-pos{
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-membrillo);
+  width: 22px;
+  font-size: 16px;
+}
+.order-step.correct{ background:#E8F3DC; border-color: var(--color-exito); color:#1F3E13; }
+.order-step.wrong{ background:#F7E0D3; border-color: var(--color-error); }
+.order-actions{ display:flex; gap:10px; margin-top: 12px; }
+.order-result{
+  margin-top: 12px;
+  display:none;
+  padding: 12px 14px;
+  border-radius: var(--radio-chico);
+  font-size: 14px;
+}
+.order-result.show{ display:block; }
+.order-result.ok{ background: rgba(79,122,62,0.12); color: #2C4719; }
+.order-result.ko{ background: rgba(176,74,42,0.12); color: #6B2310; }
+
+/* ---------- ASOCIACIÓN ROLES ---------- */
+.match{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 18px 0;
+}
+.match h5{
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+  margin: 0 0 8px;
+}
+.match-col{
+  display: grid;
+  gap: 8px;
+}
+.match-item{
+  padding: 10px 12px;
+  background: white;
+  border: 1.5px solid var(--color-borde);
+  border-radius: var(--radio-chico);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all .2s;
+}
+.match-item:hover{ border-color: var(--color-miel); }
+.match-item.selected{
+  border-color: var(--color-membrillo);
+  background: rgba(166,68,46,0.06);
+  box-shadow: 0 0 0 3px rgba(166,68,46,0.1);
+}
+.match-item.matched{
+  background: #E8F3DC;
+  border-color: var(--color-exito);
+  color: #1F3E13;
+  cursor: default;
+}
+.match-item.error{
+  background: #F7E0D3; border-color: var(--color-error);
+  animation: shake .35s;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-4px)} 75%{transform:translateX(4px)}
+}
+
+/* ---------- DETECTA COMPLEJIDAD ---------- */
+.detect-grid{
+  display:grid; gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin: 18px 0;
+}
+.detect-card{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 16px;
+}
+.detect-card .order-num{
+  font-family: var(--font-display);
+  color: var(--color-membrillo);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+}
+.detect-card .pedido-text{
+  font-style: italic;
+  background: white;
+  padding: 10px 12px;
+  border-radius: var(--radio-chico);
+  margin: 6px 0 10px;
+  font-size: 13.5px;
+  border-left: 3px solid var(--color-miel);
+}
+.detect-chips{ display:flex; flex-wrap:wrap; gap: 6px; }
+.detect-chips button{
+  all: unset; cursor: pointer;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: white;
+  border: 1.5px solid var(--color-borde);
+  transition: all .15s;
+}
+.detect-chips button:hover{ border-color: var(--color-miel); }
+.detect-chips button.on{
+  background: var(--color-oliva);
+  color: white;
+  border-color: var(--color-oliva);
+}
+
+/* ---------- HORARIO MÓDULO 9 ---------- */
+.schedule{ margin: 18px 0; }
+.sched-row{
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px dashed var(--color-borde);
+}
+.sched-row:last-child{ border:none; }
+.sched-time{
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--color-membrillo);
+}
+.sched-act strong{ display:block; }
+.sched-act span{ color: var(--color-tinta-suave); font-size: 13px; }
+
+/* ---------- IMAGEN PRODUCTO ---------- */
+.product-strip{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin: 18px 0;
+}
+.product-strip img{
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: var(--radio-chico);
+  border: 1px solid var(--color-borde);
+  background: var(--color-crema-2);
+  display:block;
+}
+
+/* ---------- NAVEGACIÓN INFERIOR ---------- */
+.nav-bottom{
+  display:flex; justify-content: space-between; gap: 14px;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--color-borde);
+}
+.btn{
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  padding: 14px 24px;
+  border-radius: var(--radio-chico);
+  border: none;
+  transition: all .2s;
+  display: inline-flex; align-items:center; gap: 8px;
+}
+.btn-primary{
+  background: var(--color-membrillo);
+  color: var(--color-crema);
+  box-shadow: 0 6px 16px -8px rgba(166,68,46,0.65);
+}
+.btn-primary:hover{
+  background: #8C361F;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px -10px rgba(166,68,46,0.7);
+}
+.btn-ghost{
+  background: transparent;
+  color: var(--color-tinta-suave);
+  border: 1.5px solid var(--color-borde);
+}
+.btn-ghost:hover{
+  background: var(--color-crema-2);
+  color: var(--color-tinta);
+}
+.btn-ghost:disabled{ opacity: .4; cursor: not-allowed; }
+.btn-success{
+  background: var(--color-oliva);
+  color: white;
+}
+.btn-success:hover{ background: #56603F; }
+
+.done-badge{
+  display:none;
+  align-items:center; gap:6px;
+  font-size: 13px;
+  color: var(--color-exito);
+  font-weight: 600;
+  padding: 6px 12px;
+  background: rgba(79,122,62,0.10);
+  border-radius: 999px;
+  margin-bottom: 14px;
+  width: fit-content;
+}
+.module.completed .done-badge{ display:inline-flex; }
+
+/* ---------- BIENVENIDA HERO ---------- */
+.hero{
+  background:
+    linear-gradient(135deg, rgba(46,31,22,0.55), rgba(166,68,46,0.55)),
+    url('https://laguaparts.com/wp-content/uploads/2023/07/membrillos-maduros-laguarparts.png') center/cover;
+  color: var(--color-crema);
+  border-radius: 28px;
+  padding: 48px clamp(28px, 4vw, 48px);
+  margin-bottom: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::after{
+  content:"";
+  position:absolute; inset:0;
+  background: radial-gradient(50% 80% at 80% 20%, rgba(217,164,65,0.30), transparent 70%);
+  pointer-events:none;
+}
+.hero .hi{
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 18px;
+  letter-spacing: 0.5px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+  position: relative;
+}
+.hero h1{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(38px, 5vw, 56px);
+  line-height: 1.0;
+  letter-spacing: -1px;
+  margin: 0 0 14px;
+  position: relative;
+}
+.hero h1 em{
+  font-style: italic;
+  color: var(--color-miel);
+}
+.hero .sub{
+  font-size: 17px;
+  max-width: 60ch;
+  line-height: 1.5;
+  position: relative;
+  opacity: 0.95;
+}
+.hero .pill{
+  display:inline-block;
+  margin-bottom: 18px;
+  font-size: 11px;
+  letter-spacing: 2.4px;
+  text-transform: uppercase;
+  background: rgba(255,255,255,0.18);
+  padding: 6px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(8px);
+  position: relative;
+  font-weight: 600;
+}
+
+/* ---------- RESUMEN FINAL ---------- */
+.summary-preview{
+  background: var(--color-crema-2);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 24px;
+  font-family: 'Manrope', monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  margin: 18px 0;
+  color: var(--color-tinta);
+  max-height: 500px;
+  overflow-y: auto;
+}
+
+.copy-row{ display:flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.copied-msg{
+  display:none;
+  color: var(--color-exito);
+  font-weight: 600;
+  font-size: 13px;
+}
+.copied-msg.show{ display:inline-flex; align-items:center; gap:6px; animation: fadeUp .3s; }
+
+.final-card{
+  background: linear-gradient(135deg, var(--color-oliva) 0%, var(--color-oliva-suave) 100%);
+  color: white;
+  border-radius: 24px;
+  padding: 32px;
+  text-align: center;
+  margin-top: 28px;
+}
+.final-card h3{
+  font-family: var(--font-display);
+  font-size: 28px;
+  margin: 0 0 8px;
+  font-weight: 600;
+}
+.final-card p{
+  margin: 0;
+  opacity: 0.95;
+  font-size: 16px;
+  max-width: 50ch;
+  margin-inline: auto;
+}
+
+/* ---------- HEADER MÓVIL ---------- */
+.mobile-header{
+  display: none;
+  position: sticky; top:0; z-index: 50;
+  background: #2E1F16;
+  color: var(--color-crema);
+  padding: 12px 16px;
+  align-items: center; gap: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.mobile-header strong{
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 15px;
+}
+.mobile-header .progress-track{
+  flex: 1;
+  margin: 0;
+}
+.menu-btn{
+  all: unset; cursor: pointer;
+  display:grid; place-items:center;
+  width: 36px; height: 36px;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.08);
+  font-size: 18px;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 880px){
+  .app{ grid-template-columns: 1fr; }
+  .sidebar{
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    width: 280px;
+    z-index: 60;
+    transform: translateX(-100%);
+    transition: transform .3s cubic-bezier(.2,.7,.2,1);
+  }
+  .sidebar.open{ transform: translateX(0); box-shadow: 0 0 0 100vw rgba(0,0,0,0.4); }
+  .mobile-header{ display:flex; }
+  .content{ padding: 28px 20px 60px; }
+  .match{ grid-template-columns: 1fr; }
+  h1.module-title{ font-size: 30px; }
+  .hero{ padding: 32px 24px; }
+  .hero h1{ font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- =================== SIDEBAR =================== -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-mark">🍯</div>
+      <div class="brand-text">
+        <strong>Lagua Parts</strong>
+        <span>Onboarding IA · Día 1</span>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div>Progreso</div>
+      <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
+      <div class="progress-num"><span id="progressText">0</span> <span style="font-size:13px;opacity:.6">/ 11 módulos</span></div>
+    </div>
+
+    <div class="nav-title">Tu ruta</div>
+    <nav class="nav" id="nav"></nav>
+
+    <div class="sidebar-foot">
+      Hecho con cariño para tu primer día.<br>
+      No hace falta correr.
+    </div>
+  </aside>
+
+  <!-- =================== HEADER MÓVIL =================== -->
+  <div class="mobile-header">
+    <button class="menu-btn" id="menuBtn" aria-label="Abrir menú">☰</button>
+    <strong>Onboarding · Lagua Parts</strong>
+    <div class="progress-track"><div class="progress-bar" id="progressBarMobile"></div></div>
+  </div>
+
+  <!-- =================== CONTENIDO =================== -->
+  <main class="content" id="content">
+
+    <!-- ============ MÓDULO 0 — BIENVENIDA ============ -->
+    <section class="module" data-module="0">
+      <div class="hero">
+        <span class="pill">Día 1 · 19 mayo</span>
+        <div class="hi">Hola, Gema 👋</div>
+        <h1>Bienvenida a <em>Lagua&nbsp;Parts</em>.</h1>
+        <p class="sub">Una guía interactiva para conocer la empresa, entender el proyecto y preparar tus primeras preguntas. Tómate tu tiempo. Hoy no tienes que automatizar nada.</p>
+      </div>
+
+      <div class="card">
+        <h2 class="section" style="margin-top:0">Antes de empezar, lo importante</h2>
+        <p>Esta guía te va a acompañar durante tu primer día porque <strong>Alejandro no podrá reunirse contigo</strong> hasta el miércoles 20. No pasa nada: la idea es justamente que llegues a esa reunión con contexto y con dudas claras.</p>
+        <p>El objetivo del día <strong>no es construir nada</strong>. Es entender el terreno de juego: qué es Lagua Parts, cómo funciona, dónde están los dolores reales y qué papel tendrás tú durante tu estancia.</p>
+        <div class="callout membrillo">
+          <strong>Idea clave:</strong> hoy buscamos que cojas contexto, detectes dudas y empieces a pensar qué tareas podrían automatizarse. Si al terminar el día sabes explicar qué pasa desde que entra un pedido hasta que se cobra, vamos bien.
+        </div>
+        <div class="callout oliva">
+          <strong>📝 Tu cuaderno de bitácora:</strong> ve anotando dudas, ideas y aprendizajes en el documento <em>"01_Dudas_Aprendizajes_e_Ideas_Gema"</em>. Es tu espacio. Alejandro lo revisará para resolver dudas y convertir tus ideas en tareas.
+        </div>
+      </div>
+
+      <div class="open-q">
+        <label for="q-expect">Antes de empezar, una pregunta:</label>
+        <div class="hint">¿Qué esperas aprender durante tu estancia en Lagua Parts? No hay respuestas correctas.</div>
+        <textarea id="q-expect" data-save="expect" placeholder="Escribe aquí lo que te pasa por la cabeza ahora mismo..."></textarea>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" disabled>← Volver</button>
+        <button class="btn btn-primary" data-next>Empezar la ruta →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 1 — HISTORIA ============ -->
+    <section class="module" data-module="1">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 1 · La historia</span>
+      <h1 class="module-title">Más de 50 años <em>endulzando&nbsp;recuerdos</em>.</h1>
+      <p class="lead">Antes de hablar de pedidos, ERPs y agentes de IA, es importante que sepas dónde estás entrando. Lagua Parts no es solo una fábrica: es una empresa familiar con historia.</p>
+
+      <div class="card">
+        <p>Hace más de cincuenta años que <strong>Emilio Lavín</strong> se adentró en la fabricación de membrillo, eso sí, como jefe de mantenimiento. Sin embargo, su deseo de seguir produciendo este dulce le llevó en 1992 a adquirir la antigua empresa y convertirla en el proyecto que es actualmente.</p>
+        <p>Hoy, sus hijos, junto con compañeros que ya se pueden llamar familia, continúan la fabricación del dulce membrillo con el mismo cariño con el que se emprendió esta aventura.</p>
+        <p>El olor del dulce de membrillo, que antiguamente inundaba las casas donde se cocinaba, acaba siendo la esencia que más nostalgia nos trae. A lo largo y ancho de España se ha disfrutado del membrillo, y queremos que eso siga siendo una realidad.</p>
+      </div>
+
+      <div class="quote-card">
+        <p>Cada mañana, la fábrica se pone en marcha para continuar endulzando recuerdos.</p>
+        <div class="quote-foot">— Lagua Parts, desde 1992</div>
+      </div>
+
+      <h2 class="section">Una línea del tiempo sencilla</h2>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Hace más de 50 años</div>
+          <div class="tl-text">Emilio Lavín entra en el mundo del membrillo como jefe de mantenimiento.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">1992</div>
+          <div class="tl-text">Adquiere la antigua empresa y la convierte en el proyecto actual.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">1994</div>
+          <div class="tl-text">Arranca formalmente la marca. 29+ años avalan a la empresa.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Hoy</div>
+          <div class="tl-text">Sus hijos, May al frente, y el equipo continúan el proyecto con el mismo cariño.</div>
+        </div>
+      </div>
+
+      <div class="callout membrillo">
+        <strong>¿Por qué esto importa para el proyecto de IA?</strong><br>
+        Cualquier automatización que propongamos tiene que <strong>respetar la forma de trabajar de una empresa familiar, tradicional y con baja madurez digital</strong>. No buscamos transformar el ADN de Lagua Parts. Buscamos quitarle peso administrativo para que pueda seguir haciendo lo que mejor sabe hacer: el mejor membrillo.
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz" data-quiz="m1">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Qué valor representa mejor la historia de Lagua Parts?</div>
+        <div class="quiz-options" data-correct="1">
+          <button data-i="0">Rapidez a cualquier precio</button>
+          <button data-i="1">Tradición, familia y calidad</button>
+          <button data-i="2">Tecnología avanzada</button>
+          <button data-i="3">Producción masiva sin personalización</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz" data-quiz="m1b">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Por qué es importante entender la historia antes de proponer automatizaciones?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque permite diseñar soluciones adaptadas a la cultura real de la empresa</button>
+          <button data-i="1">Porque evita hablar con los usuarios</button>
+          <button data-i="2">Porque sustituye al análisis técnico</button>
+          <button data-i="3">Porque no hace falta entender los procesos</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="open-q">
+        <label for="q-tech">Una reflexión rápida:</label>
+        <div class="hint">Después de leer esta historia, ¿qué tipo de solución tecnológica crees que encajaría mejor en una empresa así?</div>
+        <textarea id="q-tech" data-save="tech" placeholder="Una idea o intuición es suficiente..."></textarea>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 2 — QUÉ ES LAGUA PARTS HOY ============ -->
+    <section class="module" data-module="2">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 2 · La empresa hoy</span>
+      <h1 class="module-title">Qué es <em>Lagua&nbsp;Parts</em> hoy.</h1>
+      <p class="lead">Una foto rápida de la empresa para que puedas situarte: a qué se dedica, qué tamaño tiene y con qué herramientas trabaja.</p>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <span class="icon">🌾</span>
+          <h4>Sector</h4>
+          <p>Pyme familiar agroalimentaria.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🍯</span>
+          <h4>Productos</h4>
+          <p>Membrillo y siropes en varios formatos y marcas.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🤝</span>
+          <h4>Modelo</h4>
+          <p>Principalmente B2B. Clientes recurrentes.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🏬</span>
+          <h4>Clientes</h4>
+          <p>Distribuidores y HORECA (≈80% del negocio).</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">👥</span>
+          <h4>Tamaño</h4>
+          <p>Aproximadamente 9 personas.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">💻</span>
+          <h4>Herramientas</h4>
+          <p>Outlook, Excel, Word, papel y ERP ADV.</p>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>El dolor real:</strong> la empresa funciona, pero con mucho esfuerzo manual en la oficina. Copias entre papel, Excel y ERP. Correos que se acumulan. Tareas que dependen de personas concretas. Ahí está nuestro espacio.
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Cuál es el foco principal del proyecto?</div>
+        <div class="quiz-options" data-correct="1">
+          <button data-i="0">Automatizar maquinaria de fábrica</button>
+          <button data-i="1">Mejorar procesos administrativos de oficina</button>
+          <button data-i="2">Crear una tienda online</button>
+          <button data-i="3">Sustituir a los empleados</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Qué canales representan la mayor parte del negocio?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Distribuidores y hostelería (HORECA)</button>
+          <button data-i="1">Solo consumidor final</button>
+          <button data-i="2">Solo supermercados</button>
+          <button data-i="3">Administraciones públicas</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">3.</span> ¿Cuál es una característica importante de la empresa?</div>
+        <div class="quiz-options" data-correct="2">
+          <button data-i="0">Procesos administrativos muy automatizados</button>
+          <button data-i="1">Alta madurez digital</button>
+          <button data-i="2">Empresa pequeña con procesos manuales</button>
+          <button data-i="3">Empresa puramente tecnológica</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 3 — PRODUCTOS ============ -->
+    <section class="module" data-module="3">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 3 · Los productos</span>
+      <h1 class="module-title">Membrillo y <em>siropes</em>.</h1>
+      <p class="lead">Aunque la gama parezca acotada, la complejidad administrativa es enorme. Te cuento por qué.</p>
+
+      <div class="product-strip">
+        <img src="https://laguaparts.com/wp-content/uploads/2023/05/membrillo_artesano-300x221.jpg" alt="Membrillo artesano">
+        <img src="https://laguaparts.com/wp-content/uploads/2023/05/Artesano-3k--275x300.jpg" alt="Artesano 3kg">
+        <img src="https://laguaparts.com/wp-content/uploads/2023/08/Crema-de-membrillo-lata-5-kilos-275x300.jpg" alt="Crema de membrillo">
+        <img src="https://laguaparts.com/wp-content/uploads/2023/07/porciones.jpg" alt="Porciones">
+      </div>
+
+      <div class="card-grid">
+        <div class="info-card">
+          <span class="icon">🟧</span>
+          <h4>Dulce de membrillo</h4>
+          <p>El producto estrella. Recetas tradicionales mediterráneas.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🍶</span>
+          <h4>Siropes</h4>
+          <p>Diferentes variedades y formatos.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🏷️</span>
+          <h4>Marcas</h4>
+          <p>Marca propia + marcas blancas para algunos clientes.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">📦</span>
+          <h4>Formatos</h4>
+          <p>Desde porciones individuales hasta formatos industriales.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🔢</span>
+          <h4>Lotes</h4>
+          <p>Trazabilidad por lote. <strong>Se asigna en el ERP</strong>, no viene del pedido.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">⚖️</span>
+          <h4>Condiciones</h4>
+          <p>Precios, descuentos y vencimientos por cliente.</p>
+        </div>
+      </div>
+
+      <div class="callout membrillo">
+        <strong>Por qué esto importa para un agente de IA:</strong><br>
+        Un agente <strong>no debe inventar ni extraer lotes del pedido del cliente</strong>. Su función inicial sería identificar los datos del pedido —<strong>cliente, producto, formato, marca, cantidad, fecha y observaciones</strong>— y preparar esa información para que una persona o el ERP puedan continuar el proceso.<br><br>
+        La <strong>asignación de lote ocurre después, dentro del ERP</strong>, según stock disponible o producción. Si hay stock, se asigna el lote disponible. Si no, el pedido queda pendiente y el lote se asignará cuando se fabrique el producto.
+      </div>
+
+      <!-- DETECTA LA COMPLEJIDAD -->
+      <h2 class="section">Cómo fluye un pedido (y dónde aparece el lote)</h2>
+      <p>Para que quede claro antes de la actividad, este es el orden correcto. El lote <strong>no llega del cliente</strong>: lo asigna el ERP cuando hay stock disponible o cuando se produce.</p>
+
+      <div class="flujo" style="margin-bottom: 8px;">
+        <div class="flujo-step"><div class="num">01</div><strong>Pedido del cliente</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">email / tlf</span></div>
+        <div class="flujo-step"><div class="num">02</div><strong>Extracción de datos</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">sin lote</span></div>
+        <div class="flujo-step"><div class="num">03</div><strong>Registro / prevalidación</strong></div>
+        <div class="flujo-step"><div class="num">04</div><strong>Comprobación de stock</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">en ERP</span></div>
+        <div class="flujo-step"><div class="num">05</div><strong>Asignación de lote</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">en ERP</span></div>
+        <div class="flujo-step"><div class="num">06</div><strong>Albarán → Envío → Factura</strong></div>
+      </div>
+
+      <h2 class="section">Actividad · Detecta los datos del pedido</h2>
+      <p>Aquí tienes 4 pedidos que podrían llegar por email. Marca <strong>qué datos debería extraer el sistema del propio email</strong>. Fíjate: <em>el lote no está en la lista</em>, porque eso lo decide el ERP después.</p>
+
+      <div class="detect-grid" id="detectGrid"></div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Qué puede cambiar entre dos pedidos aparentemente similares?</div>
+        <div class="quiz-options" data-correct="1">
+          <button data-i="0">Solo el color del email</button>
+          <button data-i="1">Formato, marca, cantidad, cliente o condiciones</button>
+          <button data-i="2">Nada, todos los pedidos son iguales</button>
+          <button data-i="3">Solo el transporte</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿De dónde sale el lote en un pedido?</div>
+        <div class="quiz-options" data-correct="2">
+          <button data-i="0">El cliente lo indica en el email del pedido</button>
+          <button data-i="1">El agente de IA lo genera al leer el correo</button>
+          <button data-i="2">Se asigna después en el ERP, según stock disponible o producción</button>
+          <button data-i="3">Se elige al azar</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">3.</span> ¿Por qué son importantes los lotes?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque ayudan a la trazabilidad y control del producto</button>
+          <button data-i="1">Porque decoran la etiqueta</button>
+          <button data-i="2">Porque sustituyen al cliente</button>
+          <button data-i="3">Porque no afectan al proceso</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 4 — QUIÉN ES QUIÉN ============ -->
+    <section class="module" data-module="4">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 4 · El equipo</span>
+      <h1 class="module-title">Quién es <em>quién</em>.</h1>
+      <p class="lead">El proyecto no va a ayudar a "la empresa" en abstracto. Va a ayudar a estas personas concretas. Conocerlas es el primer paso.</p>
+
+      <div class="roles-grid">
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#A6442E,#C46A3C);">M</div>
+          <div>
+            <div class="role-rol">CEO · Gerencia · Calidad</div>
+            <h4>May</h4>
+            <p>Dirige la empresa. Concentra muchísima carga administrativa: cobros, partes de producción, vencimientos, calidad. Es la sponsor del proyecto.</p>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#D9A441,#C46A3C);">A</div>
+          <div>
+            <div class="role-rol">Líder del proyecto IA</div>
+            <h4>Alejandro</h4>
+            <p>Puente entre negocio, consultoría y tecnología. Tu interlocutor principal durante la estancia.</p>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#6B7551,#9AAB7A);">P</div>
+          <div>
+            <div class="role-rol">Auxiliar administrativa</div>
+            <h4>Patricia</h4>
+            <p>Pedidos, ERP, albaranes, expediciones, documentación y agencias. Nodo central del día a día administrativo.</p>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#9AAB7A,#D9A441);">J</div>
+          <div>
+            <div class="role-rol">Ventas</div>
+            <h4>Javi</h4>
+            <p>Clientes, precios, seguimiento comercial, correos y prospección. Depende mucho del email.</p>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#2E1F16,#5C4636);">Jo</div>
+          <div>
+            <div class="role-rol">Producción · Mantenimiento</div>
+            <h4>José</h4>
+            <p>Planifica, arranca máquinas y resuelve incidencias técnicas. Concentra conocimiento crítico de fábrica.</p>
+          </div>
+        </div>
+        <div class="role-card">
+          <div class="role-avatar" style="background: linear-gradient(135deg,#5C4636,#A6442E);">Mi</div>
+          <div>
+            <div class="role-rol">Logística</div>
+            <h4>Miguel</h4>
+            <p>Stock de producto terminado, preparación de pedidos y relación con agencias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="callout oliva">
+        <strong>Pista clave:</strong> en una pyme así, varias personas concentran muchas funciones. Si automatizas algo, asegúrate de saber <em>a quién</em> ayudas y <em>a quién</em> podrías estorbar.
+      </div>
+
+      <!-- ASOCIACIÓN -->
+      <h2 class="section">Actividad · Asocia cada persona con su tarea principal</h2>
+      <p>Pulsa una persona y luego la tarea que crees que le corresponde.</p>
+
+      <div class="match" id="matchGame">
+        <div class="match-col">
+          <h5>Persona</h5>
+          <div class="match-item" data-mid="may">👩‍💼 May</div>
+          <div class="match-item" data-mid="patricia">👩‍💻 Patricia</div>
+          <div class="match-item" data-mid="javi">🧑‍💼 Javi</div>
+          <div class="match-item" data-mid="jose">👨‍🔧 José</div>
+          <div class="match-item" data-mid="miguel">📦 Miguel</div>
+        </div>
+        <div class="match-col">
+          <h5>Tarea principal</h5>
+          <div class="match-item" data-mid="jose">Producción, máquinas y mantenimiento</div>
+          <div class="match-item" data-mid="miguel">Logística y stock</div>
+          <div class="match-item" data-mid="may">Visión global, calidad, cobros, decisiones</div>
+          <div class="match-item" data-mid="javi">Clientes, precios y seguimiento comercial</div>
+          <div class="match-item" data-mid="patricia">Pedidos, ERP, albaranes y agencias</div>
+        </div>
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Quién concentra más carga administrativa de las que queremos reducir?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">May</button>
+          <button data-i="1">José</button>
+          <button data-i="2">Miguel</button>
+          <button data-i="3">Los operarios</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Quién depende mucho del correo para trabajar con clientes?</div>
+        <div class="quiz-options" data-correct="1">
+          <button data-i="0">José</button>
+          <button data-i="1">Javi</button>
+          <button data-i="2">Miguel</button>
+          <button data-i="3">El informático externo</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">3.</span> ¿Por qué es importante entender los roles antes de automatizar?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque permite diseñar soluciones que ayuden a las personas correctas sin romper la operativa</button>
+          <button data-i="1">Porque permite saltarse al equipo</button>
+          <button data-i="2">Porque el organigrama es bonito</button>
+          <button data-i="3">No es importante</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 5 — DEL PEDIDO AL COBRO ============ -->
+    <section class="module" data-module="5">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 5 · El flujo del negocio</span>
+      <h1 class="module-title">Del pedido al <em>cobro</em>.</h1>
+      <p class="lead">Si al final del día entiendes este flujo, vas bien. Es el corazón operativo de Lagua Parts.</p>
+
+      <div class="flujo">
+        <div class="flujo-step"><div class="num">01</div><strong>Cliente</strong></div>
+        <div class="flujo-step"><div class="num">02</div><strong>Pedido</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">email/tlf</span></div>
+        <div class="flujo-step"><div class="num">03</div><strong>ERP ADV</strong></div>
+        <div class="flujo-step"><div class="num">04</div><strong>Stock / Producción</strong></div>
+        <div class="flujo-step"><div class="num">05</div><strong>Asignación de lote</strong><br><span style="font-size:11px;color:var(--color-tinta-suave)">en ERP</span></div>
+        <div class="flujo-step"><div class="num">06</div><strong>Albarán</strong></div>
+        <div class="flujo-step"><div class="num">07</div><strong>Envío</strong></div>
+        <div class="flujo-step"><div class="num">08</div><strong>Factura</strong></div>
+        <div class="flujo-step"><div class="num">09</div><strong>Vencimiento</strong></div>
+        <div class="flujo-step"><div class="num">10</div><strong>Cobro</strong></div>
+      </div>
+
+      <div class="card">
+        <p><strong>Cómo funciona en el día a día:</strong></p>
+        <ul style="padding-left: 18px; margin: 8px 0;">
+          <li>Los pedidos llegan por <strong>email o teléfono</strong>.</li>
+          <li>Patricia extrae los datos del pedido (<em>cliente, producto, formato, marca, cantidad, fecha, observaciones</em>) y los registra en el <strong>ERP ADV</strong>.</li>
+          <li>Se comprueba el stock. <strong>Si hay stock</strong>, el ERP asigna el lote disponible y se genera el albarán.</li>
+          <li><strong>Si no hay stock</strong>, el pedido queda pendiente de producción. El lote se asignará cuando se fabrique el producto.</li>
+          <li>Tras envío y recepción, se factura.</li>
+          <li>Los <strong>vencimientos</strong> se controlan también en un Excel externo.</li>
+          <li>Los <strong>cobros</strong> se revisan con bancos. May concentra esa visibilidad.</li>
+        </ul>
+      </div>
+
+      <!-- ORDENAR PASOS -->
+      <h2 class="section">Caso práctico · Ordena los pasos</h2>
+      <p>Llega un pedido por email de un cliente habitual. Pulsa los pasos <strong>en el orden correcto</strong>:</p>
+
+      <div class="order-game" id="orderGame">
+        <h5 style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--color-tinta-suave);margin-bottom:6px;">Pasos disponibles</h5>
+        <div class="order-pool" id="orderPool"></div>
+        <h5 style="font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--color-tinta-suave);margin-bottom:6px;">Tu orden</h5>
+        <div class="order-target" id="orderTarget"></div>
+        <div class="order-actions">
+          <button class="btn btn-primary" id="orderCheck" style="padding:10px 18px;font-size:14px;">Comprobar</button>
+          <button class="btn btn-ghost" id="orderReset" style="padding:10px 18px;font-size:14px;">Reiniciar</button>
+        </div>
+        <div class="order-result" id="orderResult"></div>
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Qué pasa si no hay stock?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">El pedido queda pendiente de producción</button>
+          <button data-i="1">Se elimina el pedido</button>
+          <button data-i="2">Se factura directamente</button>
+          <button data-i="3">Se ignora al cliente</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Qué documento se genera antes de la factura?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">El albarán</button>
+          <button data-i="1">Una nómina</button>
+          <button data-i="2">Un presupuesto interno</button>
+          <button data-i="3">Un contrato laboral</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">3.</span> ¿Por qué el registro de producción puede afectar a la facturación?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque si no se registra correctamente, puede no estar disponible el stock o no avanzar el proceso</button>
+          <button data-i="1">Porque sustituye al cliente</button>
+          <button data-i="2">Porque cambia el banco</button>
+          <button data-i="3">Porque no tiene relación</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 6 — PROBLEMAS ============ -->
+    <section class="module" data-module="6">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 6 · Los problemas</span>
+      <h1 class="module-title">Los problemas que queremos <em>resolver</em>.</h1>
+      <p class="lead">Lagua Parts funciona. Pero funciona con mucho esfuerzo manual. Aquí es donde está el verdadero espacio del proyecto.</p>
+
+      <div class="card-grid">
+        <div class="info-card"><span class="icon">📧</span><h4>Email intensivo</h4><p>Outlook como puerta de entrada de pedidos, incidencias y documentación.</p></div>
+        <div class="info-card"><span class="icon">📋</span><h4>Copia manual</h4><p>De papel a Excel. De Excel al ERP. Repetido a diario.</p></div>
+        <div class="info-card"><span class="icon">🏭</span><h4>Partes en papel</h4><p>Partes de producción que May graba luego en el ERP.</p></div>
+        <div class="info-card"><span class="icon">💸</span><h4>Vencimientos a mano</h4><p>Excel externo para controlar tesorería.</p></div>
+        <div class="info-card"><span class="icon">📄</span><h4>Calidad pesada</h4><p>Fichas, certificados, firmas y archivo físico.</p></div>
+        <div class="info-card"><span class="icon">⚠️</span><h4>Dependencia de personas</h4><p>Si May falta, varios procesos se ralentizan.</p></div>
+      </div>
+
+      <div class="callout membrillo">
+        <strong>El núcleo del dolor:</strong> tareas administrativas ocupan demasiado tiempo de la oficina y dificultan que el equipo dedique energía a hacer crecer el negocio. Además, al depender de acciones manuales, hay riesgo de errores y olvidos.
+      </div>
+
+      <!-- AUTOMATIZABLE? -->
+      <h2 class="section">Actividad · ¿Automatizable o no?</h2>
+      <p>Lee cada situación y di si te parece buena candidata para automatizar en una primera fase.</p>
+
+      <div class="auto-list" id="autoList"></div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Qué tipo de tareas buscamos automatizar primero?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Repetitivas, manuales y de bajo riesgo</button>
+          <button data-i="1">Decisiones estratégicas</button>
+          <button data-i="2">Todo lo que hace una persona</button>
+          <button data-i="3">Máquinas físicas complejas</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Por qué no empezamos automatizando la fábrica?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque el foco inicial es oficina y bajo riesgo</button>
+          <button data-i="1">Porque la fábrica no existe</button>
+          <button data-i="2">Porque no hay procesos</button>
+          <button data-i="3">Porque es más divertido hacer correos</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 7 — EL PROYECTO DE IA ============ -->
+    <section class="module" data-module="7">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 7 · El proyecto</span>
+      <h1 class="module-title">El proyecto de <em>IA</em>: cómo lo vamos a abordar.</h1>
+      <p class="lead">No se trata de crear un bot aislado. Se trata de construir, paso a paso, un sistema que realmente aporte valor.</p>
+
+      <div class="card">
+        <p><strong>El enfoque es progresivo:</strong> primero entender, luego priorizar, después un POC pequeño. Solo si funciona, se escala. No al revés.</p>
+      </div>
+
+      <h2 class="section">Las fases del proyecto</h2>
+      <div class="fases">
+        <div class="fase"><div class="fase-num">1</div><h5>Entendimiento</h5><p>Conocer el negocio en profundidad.</p></div>
+        <div class="fase"><div class="fase-num">2</div><h5>Identificación</h5><p>Detectar tareas automatizables.</p></div>
+        <div class="fase"><div class="fase-num">3</div><h5>Priorización</h5><p>Elegir casos por impacto y viabilidad.</p></div>
+        <div class="fase"><div class="fase-num">4</div><h5>Diseño POC</h5><p>Definir el primer prototipo realista.</p></div>
+        <div class="fase"><div class="fase-num">5</div><h5>Piloto</h5><p>Probar en condiciones reales controladas.</p></div>
+        <div class="fase"><div class="fase-num">6</div><h5>Implementación</h5><p>Llevarlo a producción si funciona.</p></div>
+        <div class="fase"><div class="fase-num">7</div><h5>Escalado</h5><p>Crecer hacia multiagente solo si tiene sentido.</p></div>
+      </div>
+
+      <h2 class="section">Tres conceptos que vas a oír mucho</h2>
+      <div class="card-grid">
+        <div class="info-card">
+          <span class="icon">🧪</span>
+          <h4>POC</h4>
+          <p>Prueba de concepto. Una versión pequeña y acotada para validar si una idea aporta valor antes de invertir en escalarla.</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">👤</span>
+          <h4>Human-in-the-loop</h4>
+          <p>Una persona valida o aprueba antes de que el sistema ejecute acciones sensibles (facturar, cambiar el ERP, enviar emails).</p>
+        </div>
+        <div class="info-card">
+          <span class="icon">🤖</span>
+          <h4>Agente</h4>
+          <p>Sistema que realiza una tarea concreta con cierta autonomía, pero con límites claros y supervisión humana.</p>
+        </div>
+      </div>
+
+      <div class="callout oliva">
+        <strong>Principios de diseño que no se negocian:</strong><br>
+        Soluciones <strong>sencillas, seguras y mantenibles</strong>. Supervisión humana en lo sensible. Primero proponer y preparar, luego ejecutar.
+      </div>
+
+      <div class="open-q">
+        <label for="q-poc">Reflexión:</label>
+        <div class="hint">De los problemas que has visto hasta ahora, ¿cuál te parece mejor candidato para un primer POC y por qué?</div>
+        <textarea id="q-poc" data-save="poc" placeholder="No hace falta que aciertes. Solo escribe tu intuición..."></textarea>
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Qué es un POC?</div>
+        <div class="quiz-options" data-correct="1">
+          <button data-i="0">Una solución terminada y en producción</button>
+          <button data-i="1">Una prueba pequeña para validar si una solución aporta valor antes de escalar</button>
+          <button data-i="2">Un documento legal</button>
+          <button data-i="3">Una reunión semanal</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Por qué no empezamos con un sistema multiagente completo?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Porque primero hay que validar casos concretos de bajo riesgo</button>
+          <button data-i="1">Porque es ilegal</button>
+          <button data-i="2">Porque no existen</button>
+          <button data-i="3">Porque no aportan valor nunca</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">3.</span> ¿Qué significa "human-in-the-loop"?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Que una persona revisa o aprueba acciones sensibles antes de que el sistema las ejecute</button>
+          <button data-i="1">Que no hay personas implicadas</button>
+          <button data-i="2">Que el sistema decide todo</button>
+          <button data-i="3">Que solo se usa los lunes</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 8 — QUÉ ESPERAMOS DE TI ============ -->
+    <section class="module" data-module="8">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 8 · Tu papel</span>
+      <h1 class="module-title">Qué esperamos <em>de ti</em>.</h1>
+      <p class="lead">Esta es probablemente la parte más importante. Quítate presión: no se espera que entregues un agente terminado.</p>
+
+      <div class="card">
+        <p><strong>Lo que esperamos</strong> es que durante tu estancia ayudes a <strong>analizar, ordenar y proponer</strong> cómo debería implementarse el primer agente de forma realista, segura y útil. Es un trabajo más estratégico-técnico que de desarrollo puro.</p>
+      </div>
+
+      <div class="callout oliva">
+        <strong>Quítate esta presión:</strong> hoy no tienes que automatizar nada. No tienes que tener todas las respuestas. Si al final del día sabes contar de qué va Lagua Parts y dónde duele, vamos perfectos.
+      </div>
+
+      <h2 class="section">Tus responsabilidades</h2>
+      <div class="card-grid">
+        <div class="info-card"><span class="icon">🔍</span><h4>Entender el negocio</h4><p>Procesos, personas, problemas reales.</p></div>
+        <div class="info-card"><span class="icon">🧭</span><h4>Analizar procesos</h4><p>Pedidos, partes, facturación, calidad, correos.</p></div>
+        <div class="info-card"><span class="icon">⚙️</span><h4>Identificar candidatos</h4><p>Tareas automatizables con buen ratio impacto/riesgo.</p></div>
+        <div class="info-card"><span class="icon">📊</span><h4>Priorizar</h4><p>Backlog ordenado por valor.</p></div>
+        <div class="info-card"><span class="icon">🧪</span><h4>Proponer POC</h4><p>Diseñar el primer caso de uso.</p></div>
+        <div class="info-card"><span class="icon">🔐</span><h4>Seguridad y permisos</h4><p>Limitaciones técnicas y de acceso.</p></div>
+      </div>
+
+      <h2 class="section">Tus entregables</h2>
+      <p>Marca cada uno cuando lo tengas claro:</p>
+      <div class="check-list" id="entregables">
+        <label class="check-item">
+          <input type="checkbox" data-save="ent1">
+          <div class="box"></div>
+          <div class="label"><strong>1. Diagnóstico inicial</strong><span>Resumen del estado actual y dolores principales.</span></div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-save="ent2">
+          <div class="box"></div>
+          <div class="label"><strong>2. Inventario de tareas automatizables</strong><span>Lista estructurada de procesos candidatos.</span></div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-save="ent3">
+          <div class="box"></div>
+          <div class="label"><strong>3. Backlog priorizado</strong><span>Ordenado por impacto, esfuerzo, riesgo y permisos.</span></div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-save="ent4">
+          <div class="box"></div>
+          <div class="label"><strong>4. Propuesta de primer POC</strong><span>Caso de uso elegido, alcance, métricas y supervisión.</span></div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-save="ent5">
+          <div class="box"></div>
+          <div class="label"><strong>5. Viabilidad técnica y seguridad</strong><span>Integraciones, permisos, datos sensibles, human-in-the-loop.</span></div>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" data-save="ent6">
+          <div class="box"></div>
+          <div class="label"><strong>6. Informe final de implementación</strong><span>El entregable clave: una propuesta estratégico-técnica completa.</span></div>
+        </label>
+      </div>
+
+      <div class="open-q">
+        <label for="q-entregable">Reflexión rápida:</label>
+        <div class="hint">¿Qué entregable te parece más claro? ¿Cuál te genera más dudas?</div>
+        <textarea id="q-entregable" data-save="entregable" placeholder="No hay respuestas correctas..."></textarea>
+      </div>
+
+      <!-- TEST -->
+      <h2 class="section">Pequeño test</h2>
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">1.</span> ¿Cuál es el entregable final más importante?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Un informe estratégico-técnico de implementación</button>
+          <button data-i="1">Un agente completo en producción</button>
+          <button data-i="2">Un rediseño de la fábrica</button>
+          <button data-i="3">Una tienda online</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="quiz">
+        <div class="quiz-q"><span class="q-num">2.</span> ¿Qué deberías hacer si no entiendes un proceso?</div>
+        <div class="quiz-options" data-correct="0">
+          <button data-i="0">Anotar la duda en el documento y comentarla con Alejandro</button>
+          <button data-i="1">Inventarlo</button>
+          <button data-i="2">Ignorarlo</button>
+          <button data-i="3">Desarrollar igualmente</button>
+        </div>
+        <div class="quiz-feedback"></div>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Siguiente módulo →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 9 — PLAN DEL DÍA ============ -->
+    <section class="module" data-module="9">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo 9 · Tu primer día</span>
+      <h1 class="module-title">Plan del <em>primer día</em>.</h1>
+      <p class="lead">Un horario orientativo. Ajústalo a tu ritmo, pero te puede servir de brújula.</p>
+
+      <div class="card">
+        <div class="schedule">
+          <div class="sched-row"><div class="sched-time">08:00 – 08:30</div><div class="sched-act"><strong>Bienvenida y recorrido</strong><span>Familiarízate con esta web y abre el documento de dudas.</span></div></div>
+          <div class="sched-row"><div class="sched-time">08:30 – 09:30</div><div class="sched-act"><strong>Módulos 1 y 2</strong><span>Historia, empresa y productos.</span></div></div>
+          <div class="sched-row"><div class="sched-time">09:30 – 10:30</div><div class="sched-act"><strong>Módulos 3 y 4</strong><span>Productos y personas del equipo.</span></div></div>
+          <div class="sched-row"><div class="sched-time">10:30 – 11:00</div><div class="sched-act"><strong>Pausa ☕</strong><span>Aprovecha para anotar dudas que vayan apareciendo.</span></div></div>
+          <div class="sched-row"><div class="sched-time">11:00 – 12:00</div><div class="sched-act"><strong>Módulos 5, 6 y 7</strong><span>Flujo del negocio, problemas y proyecto IA.</span></div></div>
+          <div class="sched-row"><div class="sched-time">12:00 – 13:00</div><div class="sched-act"><strong>Módulo 8</strong><span>Tu papel y entregables.</span></div></div>
+          <div class="sched-row"><div class="sched-time">13:00 – 13:45</div><div class="sched-act"><strong>Completar resumen</strong><span>Rellena el cuestionario final.</span></div></div>
+          <div class="sched-row"><div class="sched-time">13:45 – 14:00</div><div class="sched-act"><strong>Preparar mensaje para Alejandro</strong><span>Copia el resumen y envíalo.</span></div></div>
+        </div>
+      </div>
+
+      <h2 class="section">Tu cuestionario del día</h2>
+      <p>Estas respuestas alimentarán el resumen que enviarás a Alejandro. Tómate tu tiempo.</p>
+
+      <div class="open-q">
+        <label for="q-entendido">1. ¿Qué has entendido del proyecto?</label>
+        <textarea id="q-entendido" data-save="entendido" placeholder="Explícalo con tus palabras..."></textarea>
+      </div>
+
+      <div class="open-q">
+        <label for="q-importante">2. ¿Qué parte de Lagua Parts te ha parecido más importante?</label>
+        <textarea id="q-importante" data-save="importante" placeholder="Personas, procesos, herramientas, contexto..."></textarea>
+      </div>
+
+      <div class="open-q">
+        <label for="q-automatizable">3. ¿Qué proceso te parece más automatizable inicialmente?</label>
+        <textarea id="q-automatizable" data-save="automatizable" placeholder="Y, si te atreves, ¿por qué?"></textarea>
+      </div>
+
+      <div class="open-q">
+        <label for="q-dudas">4. ¿Qué dudas tienes?</label>
+        <textarea id="q-dudas" data-save="dudas" placeholder="Cuantas quieras. Cuantas más, mejor para Alejandro."></textarea>
+      </div>
+
+      <div class="open-q">
+        <label for="q-reunion">5. ¿Qué necesitas que te explique Alejandro en la reunión del miércoles?</label>
+        <textarea id="q-reunion" data-save="reunion" placeholder="Lista de temas a revisar..."></textarea>
+      </div>
+
+      <div class="open-q">
+        <label for="q-disponibilidad">6. ¿Qué disponibilidad tienes el miércoles 20 de mayo entre las 8:00 y las 14:00?</label>
+        <input type="text" id="q-disponibilidad" data-save="disponibilidad" placeholder="Ej. De 9:00 a 11:00, o todo el horario...">
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver</button>
+        <button class="btn btn-primary" data-next>Generar resumen final →</button>
+      </div>
+    </section>
+
+    <!-- ============ MÓDULO 10 — RESUMEN PARA ALEJANDRO ============ -->
+    <section class="module" data-module="10">
+      <div class="done-badge">✓ Módulo completado</div>
+      <span class="kicker">Módulo final · Para Alejandro</span>
+      <h1 class="module-title">Tu resumen para <em>Alejandro</em>.</h1>
+      <p class="lead">Esto es lo que has construido hoy. Cópialo y envíaselo. Si quieres editarlo antes, vuelve al módulo anterior.</p>
+
+      <div class="card">
+        <div class="summary-preview" id="summaryPreview"></div>
+        <div class="copy-row">
+          <button class="btn btn-primary" id="copyBtn">📋 Copiar resumen para Alejandro</button>
+          <span class="copied-msg" id="copiedMsg">✓ Copiado al portapapeles</span>
+        </div>
+      </div>
+
+      <div class="final-card">
+        <h3>Has terminado tu primer día.</h3>
+        <p>No necesitas tenerlo todo claro todavía. Lo importante es que ya tienes una primera visión de la empresa, sus procesos y el objetivo del proyecto. Mañana, con Alejandro, seguís construyendo.</p>
+      </div>
+
+      <div class="nav-bottom">
+        <button class="btn btn-ghost" data-prev>← Volver al cuestionario</button>
+        <button class="btn btn-success" id="restartBtn">↺ Reiniciar onboarding</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<script>
+/* =========================================================
+   LÓGICA DE LA APP
+   ========================================================= */
+
+const MODULES = [
+  { id: 0,  title: 'Bienvenida' },
+  { id: 1,  title: 'La historia' },
+  { id: 2,  title: 'La empresa hoy' },
+  { id: 3,  title: 'Los productos' },
+  { id: 4,  title: 'El equipo' },
+  { id: 5,  title: 'Del pedido al cobro' },
+  { id: 6,  title: 'Los problemas' },
+  { id: 7,  title: 'El proyecto de IA' },
+  { id: 8,  title: 'Tu papel' },
+  { id: 9,  title: 'Plan del día' },
+  { id: 10, title: 'Resumen final' },
+];
+
+const STORE_KEY = 'lagua_onboarding_v1';
+let state = {
+  current: 0,
+  completed: new Set(),
+  answers: {},
+};
+
+/* ---------- Persistencia ligera (opcional) ---------- */
+function save(){
+  try {
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      current: state.current,
+      completed: [...state.completed],
+      answers: state.answers,
+    }));
+  } catch(e){}
+}
+function load(){
+  try {
+    const raw = localStorage.getItem(STORE_KEY);
+    if (!raw) return;
+    const d = JSON.parse(raw);
+    state.current = d.current ?? 0;
+    state.completed = new Set(d.completed || []);
+    state.answers = d.answers || {};
+  } catch(e){}
+}
+
+/* ---------- Render del menú lateral ---------- */
+function renderNav(){
+  const nav = document.getElementById('nav');
+  nav.innerHTML = '';
+  MODULES.forEach((m, idx) => {
+    const btn = document.createElement('button');
+    btn.dataset.idx = idx;
+    btn.className = (idx === state.current ? 'active ' : '') + (state.completed.has(idx) ? 'done' : '');
+    btn.innerHTML = `<span class="nav-idx"><span>${idx}</span></span> ${m.title}`;
+    btn.addEventListener('click', () => goTo(idx));
+    nav.appendChild(btn);
+  });
+}
+
+/* ---------- Mostrar módulo ---------- */
+function goTo(idx){
+  state.current = Math.max(0, Math.min(MODULES.length - 1, idx));
+  document.querySelectorAll('.module').forEach(m => {
+    const mid = +m.dataset.module;
+    m.classList.toggle('active', mid === state.current);
+    m.classList.toggle('completed', state.completed.has(mid));
+  });
+  renderNav();
+  updateProgress();
+  save();
+  // Si llegamos al módulo final, regeneramos el resumen
+  if (state.current === 10) regenerateSummary();
+  // Scroll arriba
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Cerrar sidebar móvil
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+/* ---------- Marcar módulo como completado ---------- */
+function complete(idx){
+  state.completed.add(idx);
+  save();
+  renderNav();
+  updateProgress();
+}
+
+/* ---------- Avanzar / Retroceder ---------- */
+function nextModule(){
+  complete(state.current);
+  goTo(state.current + 1);
+}
+function prevModule(){
+  goTo(state.current - 1);
+}
+
+/* ---------- Barra de progreso ---------- */
+function updateProgress(){
+  const pct = (state.completed.size / MODULES.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+  document.getElementById('progressBarMobile').style.width = pct + '%';
+  document.getElementById('progressText').textContent = state.completed.size;
+}
+
+/* ---------- Quizzes ---------- */
+function setupQuizzes(){
+  document.querySelectorAll('.quiz-options').forEach(group => {
+    const correct = +group.dataset.correct;
+    const feedback = group.parentElement.querySelector('.quiz-feedback');
+    group.querySelectorAll('button').forEach(btn => {
+      // Decoramos con letra (A, B, C, D)
+      if (!btn.querySelector('.opt-letter')){
+        const letter = String.fromCharCode(65 + (+btn.dataset.i));
+        const span = document.createElement('span');
+        span.className = 'opt-letter';
+        span.textContent = letter;
+        btn.insertBefore(span, btn.firstChild);
+      }
+      btn.addEventListener('click', () => {
+        const i = +btn.dataset.i;
+        group.querySelectorAll('button').forEach(b => b.classList.add('disabled'));
+        if (i === correct){
+          btn.classList.add('correct');
+          feedback.textContent = '✓ Correcto. ' + getEncouragement();
+          feedback.className = 'quiz-feedback ok show';
+        } else {
+          btn.classList.add('wrong');
+          group.querySelector(`button[data-i="${correct}"]`).classList.add('correct');
+          feedback.textContent = '✗ La respuesta correcta es la marcada en verde. No pasa nada, justo por eso estamos aquí.';
+          feedback.className = 'quiz-feedback ko show';
+        }
+      });
+    });
+  });
+}
+function getEncouragement(){
+  const msgs = [
+    'Buen ojo.',
+    'Vas pillando el patrón.',
+    'Eso es.',
+    'Justo así.',
+    'Has captado lo importante.',
+  ];
+  return msgs[Math.floor(Math.random() * msgs.length)];
+}
+
+/* ---------- Inputs (guardado de respuestas) ---------- */
+function setupInputs(){
+  document.querySelectorAll('[data-save]').forEach(el => {
+    const key = el.dataset.save;
+    // Cargar valor previo
+    if (state.answers[key] !== undefined){
+      if (el.type === 'checkbox') el.checked = state.answers[key];
+      else el.value = state.answers[key];
+    }
+    el.addEventListener('input', () => {
+      state.answers[key] = el.type === 'checkbox' ? el.checked : el.value;
+      save();
+    });
+    el.addEventListener('change', () => {
+      state.answers[key] = el.type === 'checkbox' ? el.checked : el.value;
+      save();
+    });
+  });
+}
+
+/* ---------- Botones siguiente / anterior ---------- */
+function setupNavButtons(){
+  document.querySelectorAll('[data-next]').forEach(b => b.addEventListener('click', nextModule));
+  document.querySelectorAll('[data-prev]').forEach(b => b.addEventListener('click', prevModule));
+}
+
+/* ---------- Detecta complejidad (Módulo 3) ---------- */
+const PEDIDOS_EJEMPLO = [
+  {
+    titulo: 'Pedido 1',
+    texto: '"Necesito 200 cajas de membrillo artesano 3kg para entregar la semana que viene en Toledo, las habituales con vuestra marca."',
+  },
+  {
+    titulo: 'Pedido 2',
+    texto: '"Mandadnos 50 unidades de crema de membrillo en lata 5kg, con marca Coloniales Mínguez, factura habitual y entrega antes del día 25."',
+  },
+  {
+    titulo: 'Pedido 3',
+    texto: '"Hola, ¿podéis enviarnos un palet de porciones individuales para HORECA antes del viernes? Misma marca de siempre, gracias."',
+  },
+  {
+    titulo: 'Pedido 4',
+    texto: '"Igual que el pedido del mes pasado, pero con el formato 2kg en vez de 3kg, y con la tarifa actualizada de mayo."',
+  },
+];
+const CAMPOS = ['Cliente','Producto','Formato','Marca','Cantidad','Fecha de entrega','Precio/tarifa','Observaciones'];
+
+function renderDetect(){
+  const grid = document.getElementById('detectGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  PEDIDOS_EJEMPLO.forEach((p, idx) => {
+    const card = document.createElement('div');
+    card.className = 'detect-card';
+    card.innerHTML = `
+      <div class="order-num">${p.titulo}</div>
+      <div class="pedido-text">${p.texto}</div>
+      <div class="detect-chips" data-idx="${idx}">
+        ${CAMPOS.map(c => `<button data-chip="${c}">${c}</button>`).join('')}
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+  grid.querySelectorAll('.detect-chips button').forEach(b => {
+    b.addEventListener('click', () => {
+      b.classList.toggle('on');
+      const idx = b.parentElement.dataset.idx;
+      const chip = b.dataset.chip;
+      const key = `detect_${idx}_${chip}`;
+      state.answers[key] = b.classList.contains('on');
+      save();
+    });
+    // Restaurar estado
+    const idx = b.parentElement.dataset.idx;
+    const chip = b.dataset.chip;
+    const key = `detect_${idx}_${chip}`;
+    if (state.answers[key]) b.classList.add('on');
+  });
+}
+
+/* ---------- Asociación de roles (Módulo 4) ---------- */
+function setupMatch(){
+  const game = document.getElementById('matchGame');
+  if (!game) return;
+  let selected = null;
+  game.querySelectorAll('.match-item').forEach(item => {
+    item.addEventListener('click', () => {
+      if (item.classList.contains('matched')) return;
+      if (!selected){
+        selected = item;
+        item.classList.add('selected');
+        return;
+      }
+      if (selected === item){
+        item.classList.remove('selected');
+        selected = null;
+        return;
+      }
+      // Solo emparejamos columnas distintas
+      const sCol = selected.parentElement;
+      const iCol = item.parentElement;
+      if (sCol === iCol){
+        selected.classList.remove('selected');
+        selected = item;
+        item.classList.add('selected');
+        return;
+      }
+      if (selected.dataset.mid === item.dataset.mid){
+        selected.classList.add('matched');
+        item.classList.add('matched');
+        selected.classList.remove('selected');
+        selected = null;
+      } else {
+        item.classList.add('error');
+        selected.classList.add('error');
+        const s = selected;
+        setTimeout(() => {
+          item.classList.remove('error');
+          s.classList.remove('error');
+          s.classList.remove('selected');
+        }, 380);
+        selected = null;
+      }
+    });
+  });
+}
+
+/* ---------- Ordenar pasos (Módulo 5) ---------- */
+const STEPS_CORRECT = [
+  'El cliente envía pedido por email',
+  'Patricia extrae los datos y registra el pedido en el ERP',
+  'Se comprueba el stock',
+  'El ERP asigna el lote (si hay stock)',
+  'Se genera el albarán',
+  'Se envía la mercancía',
+  'Se emite la factura',
+  'Se controla vencimiento y cobro',
+];
+
+function setupOrder(){
+  const pool = document.getElementById('orderPool');
+  const target = document.getElementById('orderTarget');
+  if (!pool || !target) return;
+
+  function render(){
+    pool.innerHTML = '';
+    target.innerHTML = '';
+    // mezclamos los del pool
+    const remaining = [...STEPS_CORRECT].sort(() => Math.random() - 0.5);
+    remaining.forEach(s => {
+      const el = document.createElement('div');
+      el.className = 'order-step';
+      el.innerHTML = `<span class="step-pos">•</span> ${s}`;
+      el.addEventListener('click', () => moveToTarget(el, s));
+      pool.appendChild(el);
+    });
+  }
+
+  function moveToTarget(el, label){
+    el.remove();
+    const item = document.createElement('div');
+    item.className = 'order-step';
+    item.dataset.label = label;
+    const pos = target.querySelectorAll('.order-step').length + 1;
+    item.innerHTML = `<span class="step-pos">${pos}</span> ${label}`;
+    item.addEventListener('click', () => moveBack(item, label));
+    target.appendChild(item);
+  }
+
+  function moveBack(item, label){
+    item.remove();
+    const el = document.createElement('div');
+    el.className = 'order-step';
+    el.innerHTML = `<span class="step-pos">•</span> ${label}`;
+    el.addEventListener('click', () => moveToTarget(el, label));
+    pool.appendChild(el);
+    // renumerar target
+    target.querySelectorAll('.order-step').forEach((it, i) => {
+      it.querySelector('.step-pos').textContent = i + 1;
+    });
+  }
+
+  document.getElementById('orderCheck').addEventListener('click', () => {
+    const items = [...target.querySelectorAll('.order-step')];
+    const result = document.getElementById('orderResult');
+    if (items.length !== STEPS_CORRECT.length){
+      result.className = 'order-result ko show';
+      result.textContent = 'Faltan pasos por colocar. Pulsa los pasos de la lista superior para añadirlos.';
+      return;
+    }
+    let allOk = true;
+    items.forEach((it, i) => {
+      if (it.dataset.label === STEPS_CORRECT[i]){
+        it.classList.add('correct'); it.classList.remove('wrong');
+      } else {
+        it.classList.add('wrong'); it.classList.remove('correct');
+        allOk = false;
+      }
+    });
+    if (allOk){
+      result.className = 'order-result ok show';
+      result.textContent = '✓ ¡Perfecto! Ese es el flujo principal de Lagua Parts.';
+    } else {
+      result.className = 'order-result ko show';
+      result.textContent = '✗ Algunos pasos están fuera de sitio. Revisa los marcados en rojo y prueba de nuevo.';
+    }
+  });
+
+  document.getElementById('orderReset').addEventListener('click', () => {
+    render();
+    document.getElementById('orderResult').className = 'order-result';
+  });
+
+  render();
+}
+
+/* ---------- Automatizable o no (Módulo 6) ---------- */
+const AUTO_ITEMS = [
+  { q: 'May registra vencimientos de facturas en Excel a mano.', ok: 'si', exp: 'Tarea repetitiva, manual, con patrón claro. Buena candidata.' },
+  { q: 'José sabe arrancar una máquina crítica de fábrica.', ok: 'no', exp: 'No es un primer caso de IA de oficina. La fábrica queda fuera del alcance inicial.' },
+  { q: 'Patricia reenvía correos de pedidos al equipo correcto.', ok: 'si', exp: 'Clasificación y reenvío de emails: clásico caso automatizable con supervisión.' },
+  { q: 'May toma decisiones estratégicas con bancos.', ok: 'no', exp: 'Decisión estratégica con criterio humano. No queremos automatizar esto.' },
+  { q: 'Buscar y enviar fichas técnicas por email a un cliente.', ok: 'parcial', exp: 'Automatizable parcialmente: el agente prepara el envío y una persona valida antes de enviar.' },
+];
+
+function renderAuto(){
+  const list = document.getElementById('autoList');
+  if (!list) return;
+  list.innerHTML = '';
+  AUTO_ITEMS.forEach((it, i) => {
+    const el = document.createElement('div');
+    el.className = 'auto-item';
+    el.innerHTML = `
+      <div class="auto-q">${it.q}</div>
+      <div class="auto-btns" data-idx="${i}">
+        <button data-v="si">✓ Automatizable</button>
+        <button data-v="parcial">~ Parcialmente</button>
+        <button data-v="no">✗ No</button>
+      </div>
+      <div class="auto-feedback"></div>
+    `;
+    list.appendChild(el);
+  });
+  list.querySelectorAll('.auto-btns').forEach(grp => {
+    const idx = +grp.dataset.idx;
+    const item = AUTO_ITEMS[idx];
+    const fb = grp.parentElement.querySelector('.auto-feedback');
+    grp.querySelectorAll('button').forEach(b => {
+      b.addEventListener('click', () => {
+        const v = b.dataset.v;
+        grp.querySelectorAll('button').forEach(o => { o.classList.add('locked'); o.classList.remove('correct','wrong'); });
+        if (v === item.ok){
+          b.classList.add('correct');
+          fb.textContent = '✓ Exacto. ' + item.exp;
+        } else {
+          b.classList.add('wrong');
+          grp.querySelector(`button[data-v="${item.ok}"]`).classList.add('correct');
+          fb.textContent = '✗ ' + item.exp;
+        }
+        fb.classList.add('show');
+      });
+    });
+  });
+}
+
+/* ---------- Resumen final ---------- */
+function regenerateSummary(){
+  const a = state.answers;
+  const blank = '[Pendiente — vuelve al módulo 9 para completarlo]';
+  const text =
+`Hola Alejandro,
+
+He completado el onboarding inicial de Lagua Parts.
+
+Esto es lo que he entendido del proyecto:
+${a.entendido?.trim() || blank}
+
+La parte de Lagua Parts que me parece más importante es:
+${a.importante?.trim() || blank}
+
+El proceso que veo más automatizable inicialmente es:
+${a.automatizable?.trim() || blank}
+
+Mis principales dudas son:
+${a.dudas?.trim() || blank}
+
+Para la reunión del miércoles 20, me gustaría revisar:
+${a.reunion?.trim() || blank}
+
+Mi disponibilidad ese día es:
+${a.disponibilidad?.trim() || blank}
+
+Gracias.
+Gema`;
+  document.getElementById('summaryPreview').textContent = text;
+  return text;
+}
+
+/* ---------- Copiar al portapapeles ---------- */
+function setupCopy(){
+  const btn = document.getElementById('copyBtn');
+  if (!btn) return;
+  btn.addEventListener('click', async () => {
+    const text = regenerateSummary();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch(e){
+      // Fallback
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    const msg = document.getElementById('copiedMsg');
+    msg.classList.add('show');
+    setTimeout(() => msg.classList.remove('show'), 2500);
+  });
+}
+
+/* ---------- Reiniciar ---------- */
+function setupRestart(){
+  const btn = document.getElementById('restartBtn');
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    if (confirm('¿Seguro que quieres reiniciar el onboarding? Se borrarán tus respuestas guardadas.')){
+      try { localStorage.removeItem(STORE_KEY); } catch(e){}
+      state = { current: 0, completed: new Set(), answers: {} };
+      // Limpiar inputs
+      document.querySelectorAll('[data-save]').forEach(el => {
+        if (el.type === 'checkbox') el.checked = false;
+        else el.value = '';
+      });
+      // Limpiar quizzes
+      document.querySelectorAll('.quiz-options button').forEach(b => {
+        b.classList.remove('correct','wrong','disabled');
+      });
+      document.querySelectorAll('.quiz-feedback').forEach(f => { f.className = 'quiz-feedback'; f.textContent = ''; });
+      // Limpiar match
+      document.querySelectorAll('.match-item').forEach(m => m.classList.remove('matched','selected','error'));
+      // Limpiar detect
+      document.querySelectorAll('.detect-chips button').forEach(b => b.classList.remove('on'));
+      // Limpiar auto
+      document.querySelectorAll('.auto-btns button').forEach(b => b.classList.remove('correct','wrong','locked'));
+      document.querySelectorAll('.auto-feedback').forEach(f => f.classList.remove('show'));
+      // Limpiar order
+      setupOrder();
+      document.querySelectorAll('.module').forEach(m => m.classList.remove('completed'));
+      goTo(0);
+    }
+  });
+}
+
+/* ---------- Menú móvil ---------- */
+function setupMobileMenu(){
+  const btn = document.getElementById('menuBtn');
+  const sidebar = document.getElementById('sidebar');
+  btn.addEventListener('click', () => sidebar.classList.toggle('open'));
+}
+
+/* ---------- INIT ---------- */
+function init(){
+  load();
+  renderNav();
+  setupNavButtons();
+  setupQuizzes();
+  setupInputs();
+  renderDetect();
+  setupMatch();
+  setupOrder();
+  renderAuto();
+  setupCopy();
+  setupRestart();
+  setupMobileMenu();
+  goTo(state.current);
+  updateProgress();
+}
+init();
+</script>
+</body>
+</html>
